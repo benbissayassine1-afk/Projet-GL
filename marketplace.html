@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketplace – StudentHub</title>
+<meta name="description" content="Achetez et vendez du matériel étudiant près de votre campus.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="marketplace">
+<main>
+<section class="ph"><div class="wrap"><div><h1>Marketplace étudiant</h1><p>Achetez et vendez du matériel d’occasion entre étudiants : meubles, électroménager, livres.</p></div><button class="btn btn-p" data-open="pub"><i data-i="plus"></i>Vendre un article</button></div></section>
+<div class="wrap"><form class="filters" id="filters" role="search"><div class="f grow"><label for="f-q">Recherche</label><input id="f-q" type="search" name="q" placeholder="Que recherchez-vous ?"></div><div class="f"><label for="f-category">Catégorie</label><select id="f-category" name="category"><option value="">Toutes</option><option>Mobilier</option><option>Cuisine</option><option>Électronique</option><option>Livres</option><option>Autre</option></select></div><div class="f"><label for="f-p">Prix max. (DT)</label><input id="f-p" type="number" min="0" name="max_price" placeholder="Illimité"></div><div class="f"><label for="f-state">État</label><select id="f-state" name="state"><option value="">Tous</option><option>Neuf</option><option>Très bon état</option><option>Bon état</option><option>État acceptable</option></select></div><div class="f"><label for="f-sort">Trier par</label><select id="f-sort" name="sort"><option value="">Plus récentes</option><option value="price_asc">Prix croissant</option><option value="price_desc">Prix décroissant</option></select></div></form></div>
+<section class="results"><div class="wrap"><p class="count" id="count" aria-live="polite"></p>
+<div class="grid" id="list"></div></div></section>
+<dialog id="pub" aria-labelledby="pub-t">
+  <div class="mh"><div><h2 id="pub-t" style="font-size:1.7rem">Vendre un article</h2><p>Donnez une seconde vie à vos équipements.</p></div><button class="x" data-close aria-label="Fermer"><i data-i="x"></i></button></div>
+  <form class="fm" data-endpoint="marketplace.php" enctype="multipart/form-data">
+    <div class="fld"><label for="m-title">Titre de l’annonce</label><input id="m-title" name="title" required minlength="3" maxlength="120" placeholder="Exemple : Bureau d’étude en bon état"></div>
+    <div class="fld"><label for="m-desc">Description</label><textarea id="m-desc" name="description" maxlength="800" placeholder="Décrivez l’article, ses caractéristiques, son état…"></textarea></div>
+    <div class="two"><div class="fld"><label for="m-category">Catégorie</label><select id="m-category" name="category" required><option value="" disabled selected>Sélectionner</option><option>Mobilier</option><option>Cuisine</option><option>Électronique</option><option>Livres</option><option>Autre</option></select></div><div class="fld"><label for="m-price">Prix (DT)</label><input id="m-price" type="number" name="price" min="0" step="1" required placeholder="Entrez le prix"></div></div>
+    <div class="fld"><span class="lbl">État de l’article</span><div class="radios"><label><input type="radio" name="item_state" value="Neuf" ><span>Neuf</span></label><label><input type="radio" name="item_state" value="Très bon état" ><span>Très bon état</span></label><label><input type="radio" name="item_state" value="Bon état" checked><span>Bon état</span></label><label><input type="radio" name="item_state" value="État acceptable" ><span>État acceptable</span></label></div></div>
+    <div class="fld"><label for="m-city">Localisation</label><input id="m-city" name="city" required maxlength="80" placeholder="Ville ou région"></div>
+    <label class="drop-z"><i data-i="upload"></i><div><b>Ajouter des photos</b> ou glisser-déposer</div><small>JPG ou PNG · 5 photos max · 5 Mo chacune</small><div class="names"></div><input type="file" name="images[]" accept="image/jpeg,image/png" multiple></label>
+    <div class="err" role="alert"></div>
+    <div class="fa"><button type="button" class="btn btn-o" data-close>Annuler</button><button type="submit" class="btn btn-p"><i data-i="upload"></i>Publier mon annonce</button></div>
+  </form>
+</dialog>
+</main>
+<script src="js/script.js"></script>
+</body>
+</html>

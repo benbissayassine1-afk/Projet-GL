@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents – StudentHub</title>
+<meta name="description" content="Trouvez et partagez des cours, TD, résumés et annales entre étudiants.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="documents">
+<main>
+<section class="ph"><div class="wrap"><div><h1>Partage de documents pédagogiques</h1><p>Cours, exercices, résumés et annales partagés par la communauté pour réviser à votre rythme.</p></div><button class="btn btn-p" data-open="pub"><i data-i="plus"></i>Partager un document</button></div></section>
+<div class="wrap"><form class="filters" id="filters" role="search"><div class="f grow"><label for="f-q">Recherche</label><input id="f-q" type="search" name="q" placeholder="Titre, mot-clé…"></div><div class="f"><label for="f-subject">Matière</label><select id="f-subject" name="subject"><option value="">Toutes</option><option>Mathématiques</option><option>Informatique</option><option>Physique</option><option>Économie</option><option>Réseaux</option><option>Génie logiciel</option><option>Langues</option><option>Autre</option></select></div><div class="f"><label for="f-level">Niveau</label><select id="f-level" name="level"><option value="">Tous</option><option>Licence 1</option><option>Licence 2</option><option>Licence 3</option><option>Master 1</option><option>Master 2</option><option>Ingénierie</option></select></div><div class="f"><label for="f-type">Type</label><select id="f-type" name="type"><option value="">Tous</option><option>Cours</option><option>TD</option><option>TP</option><option>Examen</option><option>Résumé</option></select></div></form></div>
+<section class="results"><div class="wrap"><p class="count" id="count" aria-live="polite"></p>
+<div class="rows" id="list" aria-busy="false"></div></div></section>
+<dialog id="pub" aria-labelledby="pub-t">
+  <div class="mh"><div><h2 id="pub-t" style="font-size:1.7rem">Partager un document</h2><p>Aidez les autres étudiants en publiant vos ressources.</p></div><button class="x" data-close aria-label="Fermer"><i data-i="x"></i></button></div>
+  <form class="fm" data-endpoint="documents.php" enctype="multipart/form-data">
+    <div class="fld"><label for="m-title">Titre du document</label><input id="m-title" name="title" required minlength="3" maxlength="120" placeholder="Exemple : Cours d’algèbre 2"></div>
+    <div class="fld"><label for="m-desc">Description</label><textarea id="m-desc" name="description" maxlength="600" placeholder="Décrivez brièvement le contenu du document"></textarea></div>
+    <div class="two"><div class="fld"><label for="m-subject">Matière</label><select id="m-subject" name="subject" required><option value="" disabled selected>Sélectionner</option><option>Mathématiques</option><option>Informatique</option><option>Physique</option><option>Économie</option><option>Réseaux</option><option>Génie logiciel</option><option>Langues</option><option>Autre</option></select></div><div class="fld"><label for="m-level">Niveau d’études</label><select id="m-level" name="level" required><option value="" disabled selected>Sélectionner</option><option>Licence 1</option><option>Licence 2</option><option>Licence 3</option><option>Master 1</option><option>Master 2</option><option>Ingénierie</option></select></div></div>
+    <div class="fld"><span class="lbl">Type de document</span><div class="radios"><label><input type="radio" name="doc_type" value="Cours" checked><span>Cours</span></label><label><input type="radio" name="doc_type" value="TD" ><span>TD</span></label><label><input type="radio" name="doc_type" value="TP" ><span>TP</span></label><label><input type="radio" name="doc_type" value="Examen" ><span>Examen</span></label><label><input type="radio" name="doc_type" value="Résumé" ><span>Résumé</span></label></div></div>
+    <label class="drop-z"><i data-i="doc"></i><div><b>Choisir un PDF</b> ou le glisser ici</div><small>PDF uniquement · 10 Mo max</small><div class="names"></div><input type="file" name="file" accept="application/pdf" required></label>
+    <div class="err" role="alert"></div>
+    <div class="fa"><button type="button" class="btn btn-o" data-close>Annuler</button><button type="submit" class="btn btn-p"><i data-i="upload"></i>Publier le document</button></div>
+  </form>
+</dialog>
+</main>
+<script src="js/script.js"></script>
+</body>
+</html>

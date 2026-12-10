@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logement – StudentHub</title>
+<meta name="description" content="Trouvez un logement étudiant ou des colocataires près de votre université.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="logement">
+<main>
+<section class="ph"><div class="wrap"><div><h1>Trouvez votre prochain logement</h1><p>Locations et colocations proposées par des étudiants, près de votre campus.</p></div><button class="btn btn-p" data-open="pub"><i data-i="plus"></i>Publier une offre</button></div></section>
+<div class="wrap"><div class="tabs" role="tablist"><button class="on" role="tab" aria-selected="true" data-kind="location">Location de logement</button><button role="tab" aria-selected="false" data-kind="colocation">Colocation</button></div><form class="filters" id="filters" role="search" style="margin-top:14px"><input type="hidden" name="kind" id="kind" value="location"><div class="f"><label for="f-city">Localisation</label><select id="f-city" name="city"><option value="">Toutes les villes</option><option>Tunis</option><option>Ariana</option><option>Ben Arous</option><option>La Marsa</option><option>Sousse</option><option>Monastir</option><option>Sfax</option><option>Bizerte</option><option>Nabeul</option></select></div><div class="f"><label for="f-min">Budget min. (DT)</label><input id="f-min" type="number" min="0" name="min" placeholder="Minimum"></div><div class="f"><label for="f-max">Budget max. (DT)</label><input id="f-max" type="number" min="0" name="max" placeholder="Maximum"></div><div class="f"><label for="f-type">Type de logement</label><select id="f-type" name="type"><option value="">Tous les types</option><option>Studio</option><option>Appartement</option><option>Chambre</option><option>Maison</option></select></div><div class="f"><label for="f-sort">Trier par</label><select id="f-sort" name="sort"><option value="">Plus récentes</option><option value="price_asc">Prix croissant</option><option value="price_desc">Prix décroissant</option></select></div></form></div>
+<section class="results"><div class="wrap"><p class="count" id="count" aria-live="polite"></p>
+<div class="hgrid" id="list"></div></div></section>
+<dialog id="pub" aria-labelledby="pub-t">
+  <div class="mh"><div><h2 id="pub-t" style="font-size:1.7rem">Publier une annonce de logement</h2><p>Trouvez des étudiants intéressés par votre logement.</p></div><button class="x" data-close aria-label="Fermer"><i data-i="x"></i></button></div>
+  <form class="fm" data-endpoint="logement.php" enctype="multipart/form-data">
+    <div class="fld"><span class="lbl">Type d’annonce</span><div class="radios"><label><input type="radio" name="kind" value="location" checked><span>Location de logement</span></label><label><input type="radio" name="kind" value="colocation" ><span>Colocation</span></label></div></div>
+    <div class="fld"><label for="m-title">Titre de l’annonce</label><input id="m-title" name="title" required minlength="3" maxlength="120" placeholder="Exemple : Chambre disponible près de l’université"></div>
+    <div class="fld"><label for="m-desc">Description</label><textarea id="m-desc" name="description" maxlength="800" placeholder="Décrivez le logement, le quartier, les équipements…"></textarea></div>
+    <div class="two"><div class="fld"><label for="m-city">Localisation</label><input id="m-city" name="city" list="cities" required maxlength="80" placeholder="Tunis"><datalist id="cities"><option>Tunis</option><option>Ariana</option><option>Ben Arous</option><option>La Marsa</option><option>Sousse</option><option>Monastir</option><option>Sfax</option><option>Bizerte</option><option>Nabeul</option></datalist></div><div class="fld"><label for="m-housing_type">Type de logement</label><select id="m-housing_type" name="housing_type" required><option value="" disabled selected>Sélectionner</option><option>Studio</option><option>Appartement</option><option>Chambre</option><option>Maison</option></select></div></div>
+    <div class="three"><div class="fld"><label for="m-price">Loyer / budget (DT)</label><input id="m-price" type="number" name="price" min="0" required placeholder="600"></div><div class="fld"><label for="m-rooms">Pièces</label><input id="m-rooms" type="number" name="rooms" min="1" value="1"></div><div class="fld"><label for="m-places">Places disponibles</label><input id="m-places" type="number" name="places" min="1" value="1"></div></div>
+    <div class="fld"><label for="m-cond">Conditions</label><textarea id="m-cond" name="conditions" maxlength="400" style="min-height:64px" placeholder="Charges incluses, non fumeur, disponible en septembre…"></textarea></div>
+    <label class="drop-z"><i data-i="upload"></i><div><b>Ajouter des photos</b> ou glisser-déposer</div><small>JPG ou PNG · 5 photos max · 5 Mo chacune</small><div class="names"></div><input type="file" name="images[]" accept="image/jpeg,image/png" multiple></label>
+    <div class="err" role="alert"></div>
+    <div class="fa"><button type="button" class="btn btn-o" data-close>Annuler</button><button type="submit" class="btn btn-p"><i data-i="upload"></i>Publier mon annonce</button></div>
+  </form>
+</dialog>
+</main>
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion – StudentHub</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+<div class="auth">
+  <aside class="auth-art">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="36" height="36">StudentHub</a>
+    <div><h2>Votre vie étudiante, au même endroit.</h2><p>Un seul compte pour partager vos cours, équiper votre chambre et trouver votre prochain logement.</p>
+    <ul><li><i data-i="check"></i>Des documents classés par matière et niveau</li><li><i data-i="check"></i>Des bons plans entre étudiants</li><li><i data-i="check"></i>Des logements et colocations près du campus</li></ul></div>
+    <span></span>
+  </aside>
+  <section class="auth-f"><div class="box">
+    <a class="back" href="index.html"><i data-i="arrow" style="transform:rotate(180deg)"></i>Retour à l’accueil</a>
+    <h1>Connexion</h1><p class="sub">Connectez-vous pour accéder à votre espace étudiant.</p>
+    <form id="authForm" novalidate>
+<div class="fld"><label for="email">Adresse e-mail</label><input id="email" type="email" name="email" required autocomplete="email" placeholder="prenom.nom@universite.tn"></div><div class="fld"><label for="password">Mot de passe</label><div class="pw"><input id="password" type="password" name="password" required minlength="8" autocomplete="current-password" placeholder="8 caractères minimum"><button type="button" aria-label="Afficher ou masquer le mot de passe">Afficher</button></div></div>
+      <div class="err" role="alert"></div>
+      <button type="submit" class="btn btn-p" style="width:100%">Se connecter</button>
+    </form>
+    <p class="alt">Pas encore de compte ? <a href="register.html">Créer un compte</a></p>
+  </div></section>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
